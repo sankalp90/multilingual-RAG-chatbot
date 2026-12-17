@@ -1,0 +1,27 @@
+
+# Environment variables and secrets
+.env
+
+# Python
+__pycache__/
+
+# Virtual environment
+.venv/
+
+# IDE and editor
+.vscode/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+.notebook
