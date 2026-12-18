@@ -1,5 +1,5 @@
-from src.data_loader import load_all_documents
-from src.vectorstore import FaissVectorStore
+from backend.src.data_loader import load_all_documents
+from backend.src.vectorstore import FaissVectorStore
 
 docs = load_all_documents("data")
 

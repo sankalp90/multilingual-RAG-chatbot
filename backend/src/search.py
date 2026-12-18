@@ -1,9 +1,11 @@
 import os
 from dotenv import load_dotenv
-from src.vectorstore import FaissVectorStore
+from backend.src.vectorstore import FaissVectorStore
 from langchain_groq import ChatGroq
+from pathlib import Path
 
-load_dotenv()
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 class RAGSearch:
     def __init__(self, persist_dir: str = "faiss_store", embedding_model: str = "intfloat/multilingual-e5-base", llm_model: str = "openai/gpt-oss-120b"):
@@ -12,7 +14,7 @@ class RAGSearch:
         faiss_path = os.path.join(persist_dir, "faiss.index")
         meta_path = os.path.join(persist_dir, "metadata.pkl")
         if not (os.path.exists(faiss_path) and os.path.exists(meta_path)):
-            from data_loader import load_all_documents
+            from backend.src.data_loader import load_all_documents
             docs = load_all_documents("data")
             self.vectorstore.build_from_documents(docs)
         else:
